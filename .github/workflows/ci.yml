@@ -117,8 +117,8 @@ jobs:
           print("Algorithm:", h.get("alg"))
           print("Signing key ID:", h.get("kid"))
 
-          for key in ["iss", "aud", "sub", "repository_id",
-                      "repository_owner_id", "ref", "exp", "iat"]:
+          for key in ["iss", "aud", "azp", "sub", "repository_id",
+            "repository_owner_id", "ref", "nbf", "exp", "iat"]:
               print(f"{key}: {c.get(key)}")
 
           if c.get("iss") != "https://token.actions.githubusercontent.com":
