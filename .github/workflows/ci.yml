@@ -159,7 +159,8 @@ jobs:
 
           TOKEN_KID=$(python -c \
             'import os,json,base64; p=os.environ["TOKEN"].split(".")[0]; p+="="*(-len(p)%4); print(json.loads(base64.urlsafe_b64decode(p))["kid"])')
-
+          export TOKEN_KID
+          
           echo "Token signing key ID: $TOKEN_KID"
           echo "JWKS URI: $JWKS_URI"
 
